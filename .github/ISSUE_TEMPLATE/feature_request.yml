@@ -1,0 +1,77 @@
+name: "Sugerir uma funcionalidade"
+description: "Tem uma ideia para o módulo? Conte aqui."
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Antes de abrir a issue
+
+        - Verifique se já existe uma sugestão similar em aberto.
+
+  - type: checkboxes
+    id: existing_request
+    attributes:
+      label: "Você buscou sugestões similares?"
+      options:
+        - label: "Sim, não encontrei solicitação idêntica"
+          required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Área da sugestão"
+      multiple: true
+      options:
+        - "getTrends"
+        - "info (API 1.x)"
+        - "Localizações"
+        - "CLI"
+        - "Build / TypeScript"
+        - "Testes"
+        - "Documentação"
+        - "Outro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Qual problema esta funcionalidade resolve?"
+      description: "Descreva a situação atual e por que ela é insatisfatória."
+      placeholder: "Atualmente, quando faço X, preciso fazer Y manualmente porque..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Solução proposta"
+      description: "Como você imagina que isso funcionaria? Seja específico."
+      placeholder: "Poderia ser uma opção nova que..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternativas consideradas"
+      description: "Já tentou resolver de outra forma? O que não funcionou?"
+
+  - type: dropdown
+    id: willing_to_contribute
+    attributes:
+      label: "Você gostaria de contribuir com a implementação?"
+      options:
+        - "Sim, posso abrir um PR"
+        - "Posso ajudar com testes"
+        - "Posso ajudar com documentação"
+        - "Não, mas fico feliz se alguém implementar"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Contexto adicional"
+      description: "Links, referências, protótipos, mockups ou qualquer coisa relevante."

@@ -1,0 +1,122 @@
+name: "Relatar um bug"
+description: "Encontrou um problema? Descreva-o aqui para que possamos investigar."
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Antes de abrir a issue
+
+        - Verifique se já existe uma issue similar em aberto.
+        - Certifique-se de estar usando a **versão mais recente** do projeto.
+        - Informe a versão do Node.js e um trecho que reproduza o problema.
+
+  - type: checkboxes
+    id: latest_version
+    attributes:
+      label: "Você está usando a versão mais recente?"
+      description: "Bugs já resolvidos não serão reabertos em versões antigas."
+      options:
+        - label: "Sim, estou na versão mais recente (verifique com `git pull` ou `npm update`)"
+          required: true
+
+  - type: checkboxes
+    id: existing_issue
+    attributes:
+      label: "Você buscou issues similares?"
+      options:
+        - label: "Sim, não encontrei issue idêntica em aberto"
+          required: true
+
+  - type: dropdown
+    id: node_version
+    attributes:
+      label: "Versão do Node.js"
+      description: "Execute `node -v` para verificar."
+      options:
+        - "v18.x (mínimo suportado)"
+        - "v20.x (LTS)"
+        - "v22.x (LTS Atual)"
+        - "v24.x ou superior"
+        - "Outra (informe nos detalhes adicionais)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: "Sistema Operacional"
+      multiple: true
+      options:
+        - "Linux (Ubuntu / Debian)"
+        - "Linux (Arch / Manjaro)"
+        - "Linux (Fedora / RHEL)"
+        - "Linux (outra distro)"
+        - "Windows 10"
+        - "Windows 11"
+        - "macOS"
+        - "Termux (Android)"
+        - "Docker"
+        - "Outro (informe nos detalhes)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Área afetada"
+      description: "Em qual parte do sistema o problema ocorre?"
+      multiple: true
+      options:
+        - "getTrends"
+        - "info (API 1.x)"
+        - "Localizações"
+        - "CLI"
+        - "Build / TypeScript"
+        - "Testes"
+        - "Documentação"
+        - "Outro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Descrição do problema"
+      description: "O que está acontecendo?"
+      placeholder: "Ao fazer X, o sistema faz Y, mas o esperado era Z."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Passos para reproduzir"
+      description: "Liste os passos exatos para reproduzir o problema."
+      placeholder: |
+        1. Instale o módulo
+        2. Execute o comando X
+        3. Observe o erro Y no terminal
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Comportamento esperado"
+      placeholder: "O sistema deveria..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs de erro"
+      description: "Cole o stack trace ou a mensagem de erro. Remova dados pessoais antes de colar."
+      render: shell
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Informações adicionais"
+      description: "Capturas de tela, configurações relevantes e qualquer contexto extra."

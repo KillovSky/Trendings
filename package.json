@@ -1,45 +1,72 @@
 {
   "name": "@killovsky/trendings",
-  "version": "1.0.4",
-  "description": "Módulo sem dependências que obtém as trends mais usadas do X (Twitter), sua contagem de views e sua URL nas últimas 24 horas.",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Trending topics do X (Twitter) via trends24.in para Node.js, com CLI e TypeScript.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "trendings": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "readme.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "node test.js"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "pretest": "npm run build",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:watch": "node --import tsx --test --watch tests/*.test.ts",
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KillovSky/Trendings.git"
   },
   "keywords": [
-    "API",
-    "customization",
-    "dados",
-    "data",
-    "easy",
-    "hashtag",
-    "hashtags",
-    "information",
-    "informação",
-    "network",
-    "rede social",
-    "scraper",
-    "social",
-    "srapper",
-    "tendências",
-    "topics",
-    "trending topics",
-    "trendings",
+    "twitter",
+    "x",
     "trends",
-    "trends24",
-    "tweet",
-    "twitter"
+    "scraper",
+    "cli",
+    "typescript",
+    "esm",
+    "commonjs",
+    "zero-dependency"
   ],
   "author": "KillovSky",
+  "social": {
+    "package": "https://www.npmjs.com/package/@killovsky/trendings",
+    "github": "https://github.com/KillovSky",
+    "npm": "https://npmjs.com/~killovsky",
+    "other": "https://linktr.ee/killovsky"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/KillovSky/Trendings/issues"
   },
   "homepage": "https://github.com/KillovSky/Trendings#readme",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.14.15",
+    "tsup": "^8.2.4",
+    "tsx": "^4.23.12",
+    "typescript": "^5.5.4"
+  },
   "funding": [
     {
       "type": "kofi",
@@ -49,5 +76,8 @@
       "type": "others",
       "url": "https://linktr.ee/killovsky"
     }
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

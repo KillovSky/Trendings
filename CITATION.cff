@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: Se usar este software, cite com os dados abaixo.
+type: software
+title: "@killovsky/trendings"
+abstract: "Trending topics do X (Twitter) via trends24.in para Node.js, com CLI e TypeScript."
+authors:
+  - alias: KillovSky
+repository-code: "https://github.com/KillovSky/Trendings"
+url: "https://www.npmjs.com/package/@killovsky/trendings"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-28"
